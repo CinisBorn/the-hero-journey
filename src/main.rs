@@ -1,3 +1,5 @@
+mod sounds;
+
 fn main() {
-    println!("Hello, world!");
+    sounds::ring()
 }
