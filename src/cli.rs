@@ -1,4 +1,5 @@
-use std::io;
+use std::{io, thread, time::Duration};
+use crate::sounds;
 
 #[derive(Debug)]
 pub struct Character {
@@ -38,7 +39,8 @@ impl Character {
             eprintln!("{}", err.to_string())
         }
 
-        buf.pop().unwrap();
+        buf.pop().unwrap(); // pops break line
+        sounds::ring();
         
         buf
     }
@@ -53,8 +55,10 @@ impl Character {
             eprintln!("{}", err.to_string())
         }
 
-        buf.pop().unwrap();
-        
+        buf.pop().unwrap(); // pops break line
+        sounds::ring();
+        thread::sleep(Duration::from_secs(1));
+  
         buf
     }
 }
