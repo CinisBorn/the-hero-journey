@@ -3,8 +3,8 @@ use crate::sounds;
 
 #[derive(Debug)]
 pub struct Character {
-    name: String, 
-    goal: String, 
+    pub name: String, 
+    pub goal: String, 
 }
 
 impl Default for Character {
