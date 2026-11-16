@@ -4,8 +4,9 @@ mod sounds;
 mod cli;
 mod database;
 mod tasks;
+mod error;
 
-fn main() {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let options = vec!["Create new hero", "Create new task"];
     let option  = Select::new("What would you like to do?", options).prompt();
     let db = database::Database::default();
@@ -16,7 +17,7 @@ fn main() {
                 let mut hero = cli::Character::default();
                 hero.create_character();
 
-                db.add_char(&hero);
+                db.create_hero(&hero)?;
                 db.show_char(&hero.name);
             },
             "Create new task" => {
@@ -29,4 +30,6 @@ fn main() {
     } else {
         eprint!("There was an error. Please try again")
     }
+
+    Ok(())
 }

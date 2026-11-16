@@ -1,7 +1,7 @@
 use std::process;
 
 use rusqlite::Connection;
-use crate::{cli::Character, tasks::Task};
+use crate::{cli::Character, error::OperationError, tasks::Task};
 
 pub struct Database {
     conn: Connection,
@@ -64,12 +64,14 @@ impl Database {
 }
 
 impl Database {
-    pub fn add_char(&self, char: &Character) {
+    pub fn create_hero(&self, char: &Character) -> Result<(), OperationError> {
         self.conn.execute(
             "INSERT INTO heroes 
             (name, goal) VALUES (?1, ?2)", 
             (char.name.as_str(), char.goal.as_str())
-        ).unwrap();
+        ).map_err(|_| OperationError::FailedToCreateHero)?;
+
+        Ok(())
     }
 
     pub fn show_char(&self, name: &str) {
