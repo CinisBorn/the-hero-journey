@@ -22,11 +22,11 @@ impl Default for Database {
 }
 
 impl Database {
-    pub fn add_char(&self, char: Character) {
+    pub fn add_char(&self, char: &Character) {
         self.conn.execute(
             "INSERT INTO characters 
             (name, goal) VALUES (?1, ?2)", 
-            (char.name, char.goal)
+            (char.name.as_str(), char.goal.as_str())
         ).unwrap();
     }
 
