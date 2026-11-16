@@ -36,7 +36,7 @@ impl Default for Database {
 impl Database {
     pub fn add_char(&self, char: &Character) {
         self.conn.execute(
-            "INSERT INTO characters 
+            "INSERT INTO heroes 
             (name, goal) VALUES (?1, ?2)", 
             (char.name.as_str(), char.goal.as_str())
         ).unwrap();
@@ -44,7 +44,7 @@ impl Database {
 
     pub fn show_char(&self, name: &str) {
         let mut stmt = self.conn.prepare(
-            "SELECT name, goal FROM characters WHERE name = ?1"
+            "SELECT name, goal FROM heroes WHERE name = ?1"
         ).unwrap();
 
         let res = stmt.query_map([name], |row| {
