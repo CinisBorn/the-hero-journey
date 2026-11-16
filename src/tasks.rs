@@ -1,6 +1,6 @@
 use inquire::{Select, Text};
 
-use crate::sounds;
+use crate::{cli::Character, sounds};
 
 #[derive(Debug)]
 pub struct Task {
@@ -24,7 +24,7 @@ impl Default for Task {
 }
 
 impl Task {
-    pub fn new_task() -> Self {
+    pub fn new_task(heroes: Vec<Character>) -> Self {
         let mut task = Self::default();
         
         let difficulty = vec!["Easy", "Medium", "Hard"];
@@ -64,7 +64,8 @@ impl Task {
             eprintln!("There was an error. Try again later")
         }
 
-        if let Ok(hero) = Text::new(message_e).prompt() {
+        let hero_names: Vec<String> = heroes.into_iter().map(|h| h.name).collect();
+        if let Ok(hero) = Select::new(message_e, hero_names).prompt() {
             task.hero_name = hero;
             sounds::ring()
         } else {

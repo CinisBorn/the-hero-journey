@@ -21,7 +21,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 db.show_char(&hero.name);
             },
             "Create new task" => {
-                let task = tasks::Task::new_task();
+                let task = tasks::Task::new_task(db.get_heroes()?);
                 db.create_task(&task);
                 db.show_tasks(&task.hero_name);
             }

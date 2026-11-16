@@ -74,6 +74,31 @@ impl Database {
         Ok(())
     }
 
+    pub fn get_heroes(&self) -> Result<Vec<Character>, OperationError> {
+        let mut stmt = self.conn.prepare(
+            "SELECT name, goal FROM heroes"
+        ).map_err(|_| {
+            OperationError::InternalError
+        })?;
+
+        let rows = stmt.query_map([], |row| {
+            Ok(Character {
+                name: row.get(0).unwrap(),
+                goal: row.get(1).unwrap()
+            })
+        }).map_err(|_| {
+            OperationError::InternalError
+        })?;
+
+        let mut heroes = Vec::new();
+
+        for hero in rows {
+            heroes.push(hero.unwrap());
+        }
+        
+        Ok(heroes)
+    }
+    
     pub fn show_char(&self, name: &str) {
         let mut stmt = self.conn.prepare(
             "SELECT name, goal FROM heroes WHERE name = ?1"
