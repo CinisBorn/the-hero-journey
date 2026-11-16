@@ -1,3 +1,5 @@
+use std::process;
+
 use rusqlite::Connection;
 use crate::{cli::Character, tasks::Task};
 
@@ -7,29 +9,57 @@ pub struct Database {
 
 impl Default for Database {
     fn default() -> Self {
-        let db = Connection::open("./database/db.sqlite").unwrap();
-        
-        db.execute("CREATE TABLE IF NOT EXISTS heroes (
-            id INTEGER PRIMARY KEY,
-            name TEXT NOT NULL UNIQUE,
-            goal TEXT NOT NULL
-        )", ()).unwrap();
+        Self::new()
+    }
+}
 
-        db.execute("CREATE TABLE IF NOT EXISTS tasks (
-          id INTEGER PRIMARY KEY, 
-          name TEXT NOT NULL,
-          details TEXT NOT NULL,
-          frequency TEXT NOT NULL,
-          completed INTEGER DEFAULT 0,
-          created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-          difficulty TEXT NOT NULL,
-          hero TEXT NOT NULL,
-          FOREIGN KEY (hero) REFERENCES characters(name)
-        )", ()).unwrap();
-        
-        Self {
-            conn: db
-        }
+impl Database {
+    fn new() -> Self {
+        let conn = Connection::open("./database/db.sqlite")
+            .unwrap_or_else(|err| Self::handle_error(err));
+
+        Self::initialize(&conn)
+            .unwrap_or_else(|err| Self::handle_error(err));
+
+        Self { conn }
+    }
+
+    fn initialize(conn: &Connection) -> rusqlite::Result<()> {
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS heroes (
+                id INTEGER PRIMARY KEY,
+                name TEXT NOT NULL UNIQUE,
+                goal TEXT NOT NULL
+            )",
+            [],
+        )?;
+
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS tasks (
+                id INTEGER PRIMARY KEY,
+                name TEXT NOT NULL,
+                details TEXT NOT NULL,
+                frequency TEXT NOT NULL,
+                completed INTEGER DEFAULT 0,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                difficulty TEXT NOT NULL,
+                hero TEXT NOT NULL,
+                FOREIGN KEY (hero) REFERENCES heroes(name)
+            )",
+            [],
+        )?;
+
+        Ok(())
+    }
+
+    fn handle_error(err: rusqlite::Error) -> ! {
+        eprintln!(
+            "Database initialization failed: {err}\n\
+            Report the issue at: \
+            https://github.com/CinisBorn/hero-journey"
+        );
+
+        process::exit(1);
     }
 }
 
