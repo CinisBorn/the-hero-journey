@@ -9,7 +9,7 @@ impl Default for Database {
     fn default() -> Self {
         let db = Connection::open("./database/db.sqlite").unwrap();
         
-        db.execute("CREATE TABLE IF NOT EXISTS characters (
+        db.execute("CREATE TABLE IF NOT EXISTS heroes (
             id INTEGER PRIMARY KEY,
             name TEXT NOT NULL UNIQUE,
             goal TEXT NOT NULL
