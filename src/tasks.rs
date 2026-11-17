@@ -1,6 +1,6 @@
 use inquire::{Select, Text};
 
-use crate::{cli::Character, sounds};
+use crate::{cli::Hero, sounds};
 
 #[derive(Debug)]
 pub struct Task {
@@ -24,7 +24,7 @@ impl Default for Task {
 }
 
 impl Task {
-    pub fn new_task(heroes: Vec<Character>) -> Self {
+    pub fn new_task(heroes: Vec<Hero>) -> Self {
         let mut task = Self::default();
         
         let difficulty = vec!["Easy", "Medium", "Hard"];

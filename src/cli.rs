@@ -2,12 +2,12 @@ use std::{io, thread, time::Duration};
 use crate::sounds;
 
 #[derive(Debug)]
-pub struct Character {
+pub struct Hero {
     pub name: String, 
     pub goal: String, 
 }
 
-impl Default for Character {
+impl Default for Hero {
     fn default() -> Self {
         Self {
             goal: String::default(),
@@ -16,7 +16,7 @@ impl Default for Character {
     }
 }
 
-impl Character {    
+impl Hero {    
     /// Creates the user character. 
     /// 
     /// It locks the stdin while the user is typing the

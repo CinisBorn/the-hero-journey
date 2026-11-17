@@ -1,7 +1,7 @@
 use std::process;
 
 use rusqlite::Connection;
-use crate::{cli::Character, error::OperationError, sounds, tasks::Task};
+use crate::{cli::Hero, error::OperationError, sounds, tasks::Task};
 
 pub struct Database {
     conn: Connection,
@@ -64,7 +64,7 @@ impl Database {
 }
 
 impl Database {
-    pub fn create_hero(&self, char: &Character)  {
+    pub fn create_hero(&self, char: &Hero)  {
         let res = self.conn.execute(
             "INSERT INTO heroes 
             (name, goal) VALUES (?1, ?2)", 
@@ -96,7 +96,7 @@ impl Database {
         }
     }
 
-    pub fn get_heroes(&self) -> Result<Vec<Character>, OperationError> {
+    pub fn get_heroes(&self) -> Result<Vec<Hero>, OperationError> {
         let mut stmt = self.conn.prepare(
             "SELECT name, goal FROM heroes"
         ).map_err(|_| {
@@ -104,7 +104,7 @@ impl Database {
         })?;
 
         let rows = stmt.query_map([], |row| {
-            Ok(Character {
+            Ok(Hero {
                 name: row.get(0).unwrap(),
                 goal: row.get(1).unwrap()
             })
@@ -127,7 +127,7 @@ impl Database {
         ).unwrap();
 
         let res = stmt.query_map([name], |row| {
-            Ok(Character {
+            Ok(Hero {
                 name: row.get(0).unwrap(),
                 goal: row.get(1).unwrap()
             })

@@ -14,7 +14,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if let Ok(choice) = option {
         match choice {
             "Create new hero" => {
-                let mut hero = cli::Character::default();
+                let mut hero = cli::Hero::default();
                 hero.create_character();
 
                 db.create_hero(&hero);
