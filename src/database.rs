@@ -1,7 +1,7 @@
 use std::process;
 
 use rusqlite::Connection;
-use crate::{cli::Character, error::OperationError, tasks::Task};
+use crate::{cli::Character, error::OperationError, sounds, tasks::Task};
 
 pub struct Database {
     conn: Connection,
@@ -64,14 +64,36 @@ impl Database {
 }
 
 impl Database {
-    pub fn create_hero(&self, char: &Character) -> Result<(), OperationError> {
-        self.conn.execute(
+    pub fn create_hero(&self, char: &Character)  {
+        let res = self.conn.execute(
             "INSERT INTO heroes 
             (name, goal) VALUES (?1, ?2)", 
             (char.name.as_str(), char.goal.as_str())
-        ).map_err(|_| OperationError::FailedToCreateHero)?;
+        );
 
-        Ok(())
+        if let Err(value) = res {
+            let code = value
+                .sqlite_error_code()
+                .expect("Error code");
+
+            match code {
+                rusqlite::ErrorCode::ConstraintViolation => {
+                    eprintln!("A hero with this name already exists");
+                    sounds::gameover();
+                    process::exit(1)
+                },
+                _ => {
+                    eprintln!(
+                        "There was an error. Please try again later:\n\
+                        {value}\n Report the issue at: \
+                        https://github.com/CinisBorn/hero-journey"
+                    );
+
+                    sounds::gameover();
+                    process::exit(1)
+                }
+            }
+        }
     }
 
     pub fn get_heroes(&self) -> Result<Vec<Character>, OperationError> {

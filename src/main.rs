@@ -17,7 +17,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let mut hero = cli::Character::default();
                 hero.create_character();
 
-                db.create_hero(&hero)?;
+                db.create_hero(&hero);
                 db.show_char(&hero.name);
             },
             "Create new task" => {
