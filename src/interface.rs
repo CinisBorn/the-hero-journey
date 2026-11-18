@@ -1,5 +1,8 @@
+use std::process;
 use std::time::Duration;
 
+use crate::database::Database;
+use crate::tasks;
 use crate::{cli::Hero, sounds};
 
 use inquire::Select;
@@ -7,10 +10,10 @@ use inquire::Select;
 pub struct Interface();
 
 impl Interface {
-    pub fn load_save(heroes: Vec<Hero>) {
+    pub fn load_save(heroes: Vec<Hero>, db: &Database) {
         if heroes.is_empty() {
             println!(
-                "No save available.\
+                "No save available. \
                 Please, create a new hero!"
             )
         }
@@ -36,8 +39,45 @@ impl Interface {
                     Hero goal: {}", 
                     hero[0].name, hero[0].goal
                 );
+
+                let opt = Self::hero_menu();
+                Self::run(opt, hero[0], db);
             },
             Err(_) => eprintln!("There was an error. Please try again later...")
+        }
+    }
+
+    pub fn create_task(hero: &Hero, db: &Database) {
+        let task = tasks::Task::new_task(hero);
+        db.create_task(&task);
+        db.show_tasks(&task.hero_name);
+    }
+}
+
+// private methods
+impl Interface {
+    fn hero_menu<'a>() -> &'a str {
+        let options = vec!["Create new task"];
+        let option  = Select::new("Select an option", options);
+
+        if let Ok(opt) = option.prompt() {
+            sounds::ring();
+            return opt
+        } else {
+            eprintln!(
+                "There was an error while \
+                selecting an option"
+            );
+            process::exit(1)
+        }
+    }
+
+    fn run(opt: &str, hero: &Hero, db: &Database) {
+        match opt {
+            "Create new task" => {
+                Self::create_task(hero, db);
+            },
+            _ => {}
         }
     }
 }

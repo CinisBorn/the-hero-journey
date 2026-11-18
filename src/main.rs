@@ -10,7 +10,7 @@ mod interface;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let options = vec![
-        "Create new hero", "Create new task",
+        "Create new hero",
         "Load save"
     ];
     
@@ -26,14 +26,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 db.create_hero(&hero);
                 db.show_char(&hero.name);
             },
-            "Create new task" => {
-                let task = tasks::Task::new_task(db.get_heroes()?);
-                db.create_task(&task);
-                db.show_tasks(&task.hero_name);
-            },
             "Load save" => {
                 let heroes = db.get_heroes().unwrap();
-                Interface::load_save(heroes);
+                Interface::load_save(heroes, &db);
             }
             _ => {}
         }
