@@ -1,40 +1,42 @@
-use inquire::Select;
-use interface::Interface;
+use std::io::{self, Write, stdout};
+use crossterm::{cursor, event::{self, KeyCode}, execute, terminal};
 
-mod sounds;
-mod cli;
-mod database;
-mod tasks;
-mod error;
-mod interface;
+fn main() -> io::Result<()> {
+    let options = vec!["Create new hero", "Load Save"];
+    let mut selected = 0;
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let options = vec![
-        "Create new hero",
-        "Load save"
-    ];
+    terminal::enable_raw_mode()?;
     
-    let option  = Select::new("What would you like to do?", options).prompt();
-    let db = database::Database::default();
-    
-    if let Ok(choice) = option {
-        match choice {
-            "Create new hero" => {
-                let mut hero = cli::Hero::default();
-                hero.create_character();
-
-                db.create_hero(&hero);
-                db.show_char(&hero.name);
-            },
-            "Load save" => {
-                let heroes = db.get_heroes().unwrap();
-                Interface::load_save(heroes, &db);
+    loop {
+        execute!(
+            std::io::stdout(), 
+            terminal::Clear(terminal::ClearType::All),
+            cursor::MoveTo(0,0)
+        )?;
+        
+        write!(stdout(),"====== HABIT QUEST ======\r\n\r\n")?;
+        for (i, o) in options.iter().enumerate() {
+            if i == selected {
+                write!(std::io::stdout()," > {}\r\n", o)?; 
+            } else {
+                write!(std::io::stdout(),"   {}\r\n", o)?;
             }
-            _ => {}
         }
-    } else {
-        eprint!("There was an error. Please try again")
+        
+        if let event::Event::Key(k) = event::read()? {
+            match k.code {
+                KeyCode::Up => {
+                    selected = selected.saturating_sub(1);
+                },
+                KeyCode::Down => {
+                    selected = (selected + 1).min(options.len() - 1);
+                },
+                KeyCode::Enter => break,
+                _ => { }
+            }
+        }
     }
-
+    
+    terminal::disable_raw_mode()?;
     Ok(())
 }

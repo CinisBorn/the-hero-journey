@@ -387,6 +387,7 @@ dependencies = [
 name = "hero-journey"
 version = "0.1.0"
 dependencies = [
+ "crossterm",
  "inquire",
  "rodio",
  "rusqlite",
