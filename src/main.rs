@@ -32,6 +32,7 @@ fn main() -> io::Result<()> {
                     selected = (selected + 1).min(options.len() - 1);
                 },
                 KeyCode::Enter => break,
+                KeyCode::Esc => break,
                 _ => { }
             }
         }
