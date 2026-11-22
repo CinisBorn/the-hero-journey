@@ -6,6 +6,8 @@ use std::io::Write;
 use crossterm::event::{self, Event};
 use crossterm::{self, cursor, execute, terminal};
 
+use crate::sounds;
+
 #[derive(Debug)]
 pub struct Hero {
     pub name: String, 
@@ -34,6 +36,7 @@ impl Hero {
 
     fn set_hero_name() -> Result<String, std::io::Error> {
         let mut buf = String::new();
+        let effects = sounds::AudioManager::new();
 
         loop {
             execute!(
@@ -47,7 +50,10 @@ impl Hero {
             
             if let Event::Key(event) = event::read()? {
                 match event.code {
-                    event::KeyCode::Char(char) => buf.push(char),
+                    event::KeyCode::Char(char) => {
+                        buf.push(char);
+                        effects.keypress();
+                    },
                     event::KeyCode::Backspace => { buf.pop(); },
                     event::KeyCode::Enter => break Ok(buf),
                     event::KeyCode::Esc => process::exit(0),

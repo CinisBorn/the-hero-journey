@@ -2,6 +2,7 @@ use std::io::{self, Write, stdout};
 use crossterm::{cursor, event::{self, KeyCode}, execute, terminal};
 
 mod cli;
+mod sounds;
 
 fn main() -> io::Result<()> {
     let options = vec!["Create new hero", "Load Save"];
