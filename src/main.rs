@@ -38,7 +38,6 @@ fn main() -> io::Result<()> {
                         0 => {
                             let mut hero = cli::Hero::default();
                             hero.create_hero()?;
-                            println!("Hero name: {}", hero.name);
                         },
                         _ => break
                     }
