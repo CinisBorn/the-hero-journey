@@ -1,6 +1,8 @@
 use std::io::{self, Write, stdout};
 use crossterm::{cursor, event::{self, KeyCode}, execute, terminal};
 
+mod cli;
+
 fn main() -> io::Result<()> {
     let options = vec!["Create new hero", "Load Save"];
     let mut selected = 0;
@@ -31,7 +33,16 @@ fn main() -> io::Result<()> {
                 KeyCode::Down => {
                     selected = (selected + 1).min(options.len() - 1);
                 },
-                KeyCode::Enter => break,
+                KeyCode::Enter => {
+                    match selected {
+                        0 => {
+                            let mut hero = cli::Hero::default();
+                            hero.create_hero()?;
+                            println!("Hero name: {}", hero.name);
+                        },
+                        _ => break
+                    }
+                },
                 KeyCode::Esc => break,
                 _ => { }
             }

@@ -1,16 +1,19 @@
-use std::{io, thread, time::Duration};
-use crate::sounds;
+use std::process;
+use std::io::stdout;
+use std::io::Write;
+
+
+use crossterm::event::{self, Event};
+use crossterm::{self, cursor, execute, terminal};
 
 #[derive(Debug)]
 pub struct Hero {
     pub name: String, 
-    pub goal: String, 
 }
 
 impl Default for Hero {
     fn default() -> Self {
         Self {
-            goal: String::default(),
             name: String::default()
         }
     }
@@ -21,44 +24,36 @@ impl Hero {
     /// 
     /// It locks the stdin while the user is typing the
     /// character name and goal.
-    pub fn create_character(&mut self) {
-        let name = Self::char_name();
-        let goal = Self::char_goal();
+    pub fn create_hero(&mut self) -> Result<(), std::io::Error> {
+        let name = Self::set_hero_name()?;
 
         self.name = name;
-        self.goal = goal;
+
+        Ok(())
     }
 
-    fn char_name() -> String {
-        let mut buf = String::new();
-        
-        println!("Type your character name");
-        let res = io::stdin().read_line(&mut buf);
-
-        if let Err(err) = res {
-            eprintln!("{}", err.to_string())
-        }
-
-        buf.pop().unwrap(); // pops break line
-        sounds::ring();
-        
-        buf
-    }
-
-    fn char_goal() -> String {
+    fn set_hero_name() -> Result<String, std::io::Error> {
         let mut buf = String::new();
 
-        println!("Type your character goal");
-        let res = io::stdin().read_line(&mut buf);
+        loop {
+            execute!(
+                stdout(), 
+                terminal::Clear(terminal::ClearType::All),
+                cursor::MoveTo(0, 0)
+            )?;
 
-        if let Err(err) = res {
-            eprintln!("{}", err.to_string())
+            write!(stdout(), "Enter your name: {}\r\n", buf)?;
+            stdout().flush()?;
+            
+            if let Event::Key(event) = event::read()? {
+                match event.code {
+                    event::KeyCode::Char(char) => buf.push(char),
+                    event::KeyCode::Backspace => { buf.pop(); },
+                    event::KeyCode::Enter => break Ok(buf),
+                    event::KeyCode::Esc => process::exit(0),
+                    _ => {}
+                }
+            }
         }
-
-        buf.pop().unwrap(); // pops break line
-        sounds::ring();
-        thread::sleep(Duration::from_secs(1));
-  
-        buf
     }
 }
