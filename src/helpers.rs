@@ -36,7 +36,10 @@ pub fn get_user_input(message: &str) -> Result<String, std::io::Error> {
                     buf.push(char);
                     effects.keypress();
                 },
-                event::KeyCode::Backspace => { buf.pop(); },
+                event::KeyCode::Backspace => { 
+                    buf.pop();
+                    effects.keypress();
+                },
                 event::KeyCode::Enter => break Ok(buf),
                 event::KeyCode::Esc => process::exit(0),
                 _ => {}

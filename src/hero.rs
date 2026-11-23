@@ -1,13 +1,4 @@
-use std::process;
-use std::io::stdout;
-use std::io::Write;
-
-
-use crossterm::event::{self, Event};
-use crossterm;
-
 use crate::helpers;
-use crate::sounds;
 
 #[derive(Debug)]
 pub struct Hero {
