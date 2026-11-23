@@ -1,7 +1,7 @@
 use std::io::{self, Write, stdout};
 use crossterm::{event::{self, KeyCode}, terminal};
 
-mod cli;
+mod hero;
 mod sounds;
 mod helpers;
 
@@ -34,7 +34,7 @@ fn main() -> io::Result<()> {
                 KeyCode::Enter => {
                     match selected {
                         0 => {
-                            let mut hero = cli::Hero::default();
+                            let mut hero = hero::Hero::default();
                             hero.create_hero()?;
                         },
                         _ => break
