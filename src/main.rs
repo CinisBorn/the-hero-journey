@@ -4,8 +4,12 @@ use crossterm::{event::{self, KeyCode}, terminal};
 mod hero;
 mod sounds;
 mod helpers;
+mod database;
+mod error;
 
 fn main() -> io::Result<()> {
+    let database = database::Database::default();
+    
     let options = vec!["Create new hero", "Load Save"];
     let mut selected = 0;
 
@@ -36,6 +40,7 @@ fn main() -> io::Result<()> {
                         0 => {
                             let mut hero = hero::Hero::default();
                             hero.create_hero()?;
+                            database.create_hero(&hero);
                         },
                         _ => break
                     }
