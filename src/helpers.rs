@@ -10,3 +10,37 @@ pub fn clear_terminal() -> Result<(), std::io::Error> {
 
     Ok(())
 }
+
+use crate::sounds;
+use crate::helpers;
+
+use std::io::{stdout, Write};
+use std::process;
+
+use crossterm::event::{self, Event};
+
+/// Gets the user input.
+pub fn get_user_input(message: &str) -> Result<String, std::io::Error> {
+    let mut buf = String::new();
+    let effects = sounds::AudioManager::new();
+
+    loop {
+        helpers::clear_terminal()?;
+
+        write!(stdout(), "{message}: {}\r\n", buf)?;
+        stdout().flush()?;
+        
+        if let Event::Key(event) = event::read()? {
+            match event.code {
+                event::KeyCode::Char(char) => {
+                    buf.push(char);
+                    effects.keypress();
+                },
+                event::KeyCode::Backspace => { buf.pop(); },
+                event::KeyCode::Enter => break Ok(buf),
+                event::KeyCode::Esc => process::exit(0),
+                _ => {}
+            }
+        }
+    }
+}
