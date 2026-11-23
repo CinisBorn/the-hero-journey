@@ -1,8 +1,9 @@
 use std::io::{self, Write, stdout};
-use crossterm::{cursor, event::{self, KeyCode}, execute, terminal};
+use crossterm::{event::{self, KeyCode}, terminal};
 
 mod cli;
 mod sounds;
+mod helpers;
 
 fn main() -> io::Result<()> {
     let options = vec!["Create new hero", "Load Save"];
@@ -11,11 +12,7 @@ fn main() -> io::Result<()> {
     terminal::enable_raw_mode()?;
     
     loop {
-        execute!(
-            std::io::stdout(), 
-            terminal::Clear(terminal::ClearType::All),
-            cursor::MoveTo(0,0)
-        )?;
+        helpers::clear_terminal()?;
         
         write!(stdout(),"====== HABIT QUEST ======\r\n\r\n")?;
         for (i, o) in options.iter().enumerate() {

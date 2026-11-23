@@ -4,8 +4,9 @@ use std::io::Write;
 
 
 use crossterm::event::{self, Event};
-use crossterm::{self, cursor, execute, terminal};
+use crossterm;
 
+use crate::helpers;
 use crate::sounds;
 
 #[derive(Debug)]
@@ -39,11 +40,7 @@ impl Hero {
         let effects = sounds::AudioManager::new();
 
         loop {
-            execute!(
-                stdout(), 
-                terminal::Clear(terminal::ClearType::All),
-                cursor::MoveTo(0, 0)
-            )?;
+            helpers::clear_terminal()?;
 
             write!(stdout(), "Enter your name: {}\r\n", buf)?;
             stdout().flush()?;
