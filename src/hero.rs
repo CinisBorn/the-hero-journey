@@ -1,3 +1,5 @@
+use std::process;
+
 use crate::helpers;
 
 #[derive(Debug)]
@@ -8,28 +10,27 @@ pub struct Hero {
 
 impl Default for Hero {
     fn default() -> Self {
-        Self {
-            name: String::default(),
-            goal: String::default()
-        }
+        Self::new()
     }
 }
 
-impl Hero {    
-    /// Creates the user character. 
-    /// 
-    /// It locks the stdin while the user is typing the
-    /// character name and goal.
-    pub fn create_hero(&mut self) -> Result<(), std::io::Error> {
-        let name = Self::set_hero_name()?;
-        let goal  = Self::set_goal()?;
+impl Hero {
+    pub fn new() -> Self {
+        let name = Self::set_hero_name().unwrap_or_else(|err| {
+            eprintln!("Something goes wrong: {}", err.to_string());
+            process::exit(1)
+        });
+        let goal = Self::set_goal().unwrap_or_else(|err| {
+            eprintln!("Something goes wrong: {}", err.to_string());
+            process::exit(1)
+        });
         
-        self.name = name;
-        self.goal = goal;
-        
-        Ok(())
+        Self {
+            name,
+            goal
+        }
     }
-
+    
     fn set_hero_name() -> Result<String, std::io::Error> {
         helpers::get_user_input("Enter your name")
     }

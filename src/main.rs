@@ -29,8 +29,7 @@ fn main() -> io::Result<()> {
 
         match option {
             "Create new hero" => {
-                let mut hero = hero::Hero::default();
-                hero.create_hero()?;
+                let hero = hero::Hero::default();
                 services.create_new_hero(&hero);
             },
             _ => {
