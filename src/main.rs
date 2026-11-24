@@ -5,6 +5,8 @@ use crossterm::terminal;
 
 use interface::navigation;
 
+use crate::services::Service;
+
 mod hero;
 mod sounds;
 mod helpers;
@@ -14,7 +16,7 @@ mod services;
 mod interface;
 
 fn main() -> io::Result<()> {
-    let database = database::Database::default();
+    let services = Service::default();
     let options = vec!["Create new hero", "Load Save"];
 
     terminal::enable_raw_mode()?;
@@ -29,7 +31,7 @@ fn main() -> io::Result<()> {
             "Create new hero" => {
                 let mut hero = hero::Hero::default();
                 hero.create_hero()?;
-                services::create_new_hero(&database, &hero);
+                services.create_new_hero(&hero);
             },
             _ => {
                 break
