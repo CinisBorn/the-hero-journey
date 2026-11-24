@@ -1,4 +1,6 @@
 use std::io;
+use std::io::{stdout, Write};
+
 use crossterm::terminal;
 
 use interface::navigation;
@@ -20,6 +22,7 @@ fn main() -> io::Result<()> {
     loop {
         helpers::clear_terminal()?;
 
+        write!(stdout(), "======= THE HERO JOURNEY =======\r\n\r\n")?;
         let option = navigation::select(&options)?;
 
         match option {

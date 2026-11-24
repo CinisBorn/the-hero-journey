@@ -4,16 +4,13 @@ use std::io::Write;
 use crossterm::event;
 use crossterm::event::Event;
 
-use crate::helpers;
-
 /// Prints the `options` on terminal and allow the user
 /// selects some of options using the keyboard (UP or Down keys)
 pub fn select<'a>(options: &'a Vec<&str>) -> Result<&'a str, std::io::Error> {
     let mut selected = 0;
 
     loop {
-        helpers::clear_terminal()?;
-        
+       
         for (idx, value) in options.iter().enumerate() {
             if idx == selected {
                 write!(stdout(), "> {}\r\n", value)?;
