@@ -6,6 +6,7 @@ mod sounds;
 mod helpers;
 mod database;
 mod error;
+mod services;
 
 fn main() -> io::Result<()> {
     let database = database::Database::default();
@@ -40,7 +41,7 @@ fn main() -> io::Result<()> {
                         0 => {
                             let mut hero = hero::Hero::default();
                             hero.create_hero()?;
-                            database.create_hero(&hero);
+                            services::create_new_hero(&database, &hero);
                         },
                         _ => break
                     }

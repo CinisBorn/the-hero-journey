@@ -67,11 +67,11 @@ impl Database {
 }
 
 impl Database {
-    pub fn create_hero(&self, hero: &Hero)  {
+    pub fn insert_hero(&self, name: &str, goal: &str)  {
         let res = self.conn.execute(
             "INSERT INTO heroes 
             (name, goal) VALUES (?1, ?2)", 
-            (hero.name.as_str(), hero.goal.as_str())
+            (name, goal)
         );
 
         if let Err(value) = res {
