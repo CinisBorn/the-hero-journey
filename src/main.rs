@@ -14,6 +14,7 @@ mod database;
 mod error;
 mod services;
 mod interface;
+mod tasks;
 
 fn main() -> io::Result<()> {
     let services = Service::default();

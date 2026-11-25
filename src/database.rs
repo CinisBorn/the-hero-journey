@@ -42,7 +42,6 @@ impl Database {
                 id INTEGER PRIMARY KEY,
                 name TEXT NOT NULL,
                 details TEXT NOT NULL,
-                frequency TEXT NOT NULL,
                 completed INTEGER DEFAULT 0,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP,
                 difficulty TEXT NOT NULL,

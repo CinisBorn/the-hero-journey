@@ -67,7 +67,6 @@ impl Service {
         Ok(())
     }
 
-
     /// Starts the hero journey printing the 
     /// hero information on terminal and 
     /// asking for the next action.
