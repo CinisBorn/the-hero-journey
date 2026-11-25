@@ -1,4 +1,10 @@
-use crate::{database::Database, hero::Hero};
+use std::process;
+
+use crate::{
+    database::Database,
+    hero::Hero, 
+    interface::navigation::select
+};
 
 pub struct Service {
     conn: Database,
@@ -13,16 +19,34 @@ impl Default for Service {
 impl Service {
     pub fn new() -> Self {
         Self {
-            conn: Database::default()
+            conn: Database::default(),
         }
     }
-    
-    /// Creates a new hero with a name and goal, then 
+
+    /// Creates a new hero with a name and goal, then
     /// record it on database.
     pub fn create_new_hero(&self, hero: &Hero) {
         let name: &str = &hero.name;
         let goal: &str = &hero.goal;
-    
+
         self.conn.insert_hero(name, goal);
+    }
+
+    /// Loads an hero save. Once the hero save is loaded, the
+    /// hero information is showed on terminal.
+    pub fn load_save(&self) -> Result<(), std::io::Error> {
+        let heroes = self.conn.get_heroes().unwrap_or_else(|err| {
+            eprintln!("Something goes wrong: {}", err.to_string());
+            process::exit(1)
+        });
+
+        let hero_names = heroes
+            .iter()
+            .map(|hero| hero.name.as_str())
+            .collect::<Vec<&str>>();
+
+        let _ = select(&hero_names)?;
+
+        Ok(())
     }
 }
