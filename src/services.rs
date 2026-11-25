@@ -1,4 +1,5 @@
 use std::process;
+use std::io::{Write, stdout};
 
 use crate::{
     database::Database,
@@ -45,8 +46,41 @@ impl Service {
             .map(|hero| hero.name.as_str())
             .collect::<Vec<&str>>();
 
-        let _ = select(&hero_names)?;
+        let opt  = select(&hero_names)?;
+        let hero = heroes
+            .iter()
+            .find(|hero| hero.name == opt)
+            .unwrap_or_else(|| {
+                eprintln!("Invalid Option");
+                process::exit(1)
+            }); 
+
+        write!(
+            stdout(), 
+            "Hero's name: {}\r\n\
+            Hero's goal: {}",
+            hero.name, hero.goal
+        )?;
+
+        Self::start_journey()?;
 
         Ok(())
+    }
+
+
+    /// Starts the hero journey printing the 
+    /// hero information on terminal and 
+    /// asking for the next action.
+    pub fn start_journey() -> Result<(), std::io::Error> {
+        let options = vec!["Create new task", "Exit to menu"];
+
+        loop {
+            let option = select(&options)?;
+            
+            match option {
+                "Exit to menu" => break Ok(()),
+                _ => {}
+            }
+        }
     }
 }
