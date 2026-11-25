@@ -1,9 +1,8 @@
 use std::process;
-use std::io::{Write, stdout};
 
 use crate::{
     database::Database,
-    hero::Hero, 
+    hero::Hero,
     interface::navigation::select
 };
 
@@ -55,14 +54,7 @@ impl Service {
                 process::exit(1)
             }); 
 
-        write!(
-            stdout(), 
-            "Hero's name: {}\r\n\
-            Hero's goal: {}",
-            hero.name, hero.goal
-        )?;
-
-        self.start_journey(&hero.name)?;
+        self.start_journey(hero)?;
 
         Ok(())
     }
@@ -70,17 +62,17 @@ impl Service {
     /// Starts the hero journey printing the 
     /// hero information on terminal and 
     /// asking for the next action.
-    pub fn start_journey(&self, hero: &str) -> Result<(), std::io::Error> {
+    pub fn start_journey(&self, hero: &Hero) -> Result<(), std::io::Error> {
         let options = vec!["Create new task", "Exit to menu"];
 
         loop {
             let option = select(&options)?;
-            
+
             match option {
                 "Exit to menu" => break Ok(()),
                 "Create new task" => {
                     use crate::tasks;
-                    let task = tasks::Task::new(hero.to_owned());
+                    let task = tasks::Task::new(hero.name.to_owned());
                     self.conn.insert_task(&task);
                 }
                 _ => {}
