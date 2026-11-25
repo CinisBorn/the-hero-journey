@@ -62,7 +62,7 @@ impl Service {
             hero.name, hero.goal
         )?;
 
-        Self::start_journey()?;
+        self.start_journey(&hero.name)?;
 
         Ok(())
     }
@@ -70,7 +70,7 @@ impl Service {
     /// Starts the hero journey printing the 
     /// hero information on terminal and 
     /// asking for the next action.
-    pub fn start_journey() -> Result<(), std::io::Error> {
+    pub fn start_journey(&self, hero: &str) -> Result<(), std::io::Error> {
         let options = vec!["Create new task", "Exit to menu"];
 
         loop {
@@ -78,6 +78,11 @@ impl Service {
             
             match option {
                 "Exit to menu" => break Ok(()),
+                "Create new task" => {
+                    use crate::tasks;
+                    let task = tasks::Task::new(hero.to_owned());
+                    self.conn.insert_task(&task);
+                }
                 _ => {}
             }
         }

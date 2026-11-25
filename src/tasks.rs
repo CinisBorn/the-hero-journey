@@ -3,10 +3,10 @@ use std::process;
 use crate::{helpers::get_user_input, interface::navigation::select};
 
 pub struct Task {
-    name: String,
-    details: String, 
-    dificulty: String,
-    owner: String,
+    pub name: String,
+    pub details: String, 
+    pub dificulty: String,
+    pub owner: String,
 }
 
 impl Task {

@@ -5,6 +5,7 @@ use rusqlite::Connection;
 use crate::hero::Hero;
 use crate::error::OperationError;
 use crate::sounds;
+use crate::tasks::Task;
 
 pub struct Database {
     conn: Connection,
@@ -122,5 +123,22 @@ impl Database {
         }
         
         Ok(heroes)
+    }
+}
+
+// Tasks related implementation
+impl Database {
+    pub fn insert_task(&self, task: &Task) {
+        self.conn.execute(
+            "INSERT INTO tasks 
+            (name, details, difficulty, hero)
+            VALUES (?1, ?2, ?3, ?4)", 
+            [
+                task.name.to_owned(), 
+                task.details.to_owned(), 
+                task.dificulty.to_owned(), 
+                task.owner.to_owned()
+            ]
+        ).unwrap();
     }
 }
