@@ -71,15 +71,17 @@ impl Service {
 
         loop {
             helpers::clear_terminal()?;
+
+            let hero_info = format!("\
+                Hero's name: {}\r\n\
+                Hero's goal: {}\r\n\
+                ", hero.name, hero.goal
+            );
+
+            let len = helpers::count_lines(&hero_info);
+            write!(stdout(), "{}", hero_info)?;
             
-            write!(
-                stdout(),
-                "Hero's name: {}\r\n\
-                Hero's goal: {}\r\n",
-                hero.name, hero.goal
-            )?;
-            
-            let option = select(&options, 2)?;
+            let option = select(&options, len as u16)?;
             
             match option {
                 "Exit to menu" => break Ok(()),

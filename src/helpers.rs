@@ -21,6 +21,14 @@ pub fn clear_terminal_line(cursor: u16) -> Result<(), std::io::Error> {
     Ok(())
 }
 
+/// Counts the content lines.
+/// 
+/// It's important for preventing terminal cleaning mistakes
+/// once we know the lines that it shouldn't clear.
+pub fn count_lines(content: &str) -> usize {
+    content.matches("\n").count() + 1
+}
+
 use crate::sounds;
 use crate::helpers;
 
