@@ -1,5 +1,7 @@
 use std::process;
+use std::io::{Write, stdout};
 
+use crate::helpers;
 use crate::{
     database::Database,
     hero::Hero,
@@ -45,7 +47,9 @@ impl Service {
             .map(|hero| hero.name.as_str())
             .collect::<Vec<&str>>();
 
-        let opt  = select(&hero_names)?;
+        helpers::clear_terminal()?;
+        
+        let opt  = select(&hero_names, 0)?;
         let hero = heroes
             .iter()
             .find(|hero| hero.name == opt)
@@ -66,8 +70,17 @@ impl Service {
         let options = vec!["Create new task", "Exit to menu"];
 
         loop {
-            let option = select(&options)?;
-
+            helpers::clear_terminal()?;
+            
+            write!(
+                stdout(),
+                "Hero's name: {}\r\n\
+                Hero's goal: {}\r\n",
+                hero.name, hero.goal
+            )?;
+            
+            let option = select(&options, 2)?;
+            
             match option {
                 "Exit to menu" => break Ok(()),
                 "Create new task" => {

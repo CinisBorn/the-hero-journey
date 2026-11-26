@@ -1,5 +1,5 @@
-use std::io::stdout;
 use std::io::Write;
+use std::io::stdout;
 
 use crossterm::event;
 use crossterm::event::Event;
@@ -8,11 +8,11 @@ use crate::helpers;
 
 /// Prints the `options` on terminal and allow the user
 /// selects some of options using the keyboard (UP or Down keys)
-pub fn select<'a>(options: &'a Vec<&str>) -> Result<&'a str, std::io::Error> {
+pub fn select<'a>(options: &'a Vec<&str>, cursor: u16) -> Result<&'a str, std::io::Error> {
     let mut selected = 0;
 
     loop {
-        helpers::clear_terminal()?;
+        helpers::clear_terminal_line(cursor)?;
        
         for (idx, value) in options.iter().enumerate() {
             if idx == selected {

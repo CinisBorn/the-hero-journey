@@ -11,6 +11,16 @@ pub fn clear_terminal() -> Result<(), std::io::Error> {
     Ok(())
 }
 
+pub fn clear_terminal_line(cursor: u16) -> Result<(), std::io::Error> {
+    execute!(
+        std::io::stdout(), 
+        terminal::Clear(terminal::ClearType::CurrentLine),
+        cursor::MoveTo(0, cursor)
+    )?;
+
+    Ok(())
+}
+
 use crate::sounds;
 use crate::helpers;
 

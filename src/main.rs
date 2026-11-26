@@ -23,8 +23,9 @@ fn main() -> io::Result<()> {
     terminal::enable_raw_mode()?;
     
     loop {
+        helpers::clear_terminal()?;
         write!(stdout(), "======= THE HERO JOURNEY =======\r\n\r\n")?;
-        let option = navigation::select(&options)?;
+        let option = navigation::select(&options, 2)?;
 
         match option {
             "Create new hero" => {
