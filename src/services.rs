@@ -1,12 +1,11 @@
 use std::process;
 use std::io::{Write, stdout};
 
-use crate::{helpers, interface};
-use crate::{
-    database::Database,
-    hero::Hero,
-    interface::navigation::select
-};
+use crate::interface::styles::Title;
+use crate::interface::navigation::select;
+use crate::helpers;
+use crate::database::Database;
+use crate::hero::Hero;
 
 pub struct Service {
     conn: Database,
@@ -49,9 +48,8 @@ impl Service {
 
         helpers::clear_terminal()?;
 
-        let title = "Load hero save";
-        interface::styles::title_box(title.len(), title)?;
-        
+        Title::new("Load hero save").title_box()?;
+
         let opt  = select(&hero_names, 4)?;
         let hero = heroes
             .iter()

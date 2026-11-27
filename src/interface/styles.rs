@@ -9,24 +9,57 @@ use crossterm::style::{
     SetForegroundColor
 };
 
-pub fn title_box(width: usize, content: &str) -> Result<(), std::io::Error> {
-    let top_bottom = "=".repeat(width);
-    let top_bottom = format!("  {top_bottom}");
-    let content = format!("  {}", content);
-    let content = format!(
-        "{top_bottom}\r\n\
-        {content}\r\n\
-        {top_bottom}\r\n\r\n",
-    );
+pub struct Title {
+    title: String
+}
 
-    let mut out = stdout();
+impl Title {
+    /// Creates a new instance of Title.
+    /// 
+    /// A title is usually present on the menu and selection
+    /// screens. 
+    pub fn new(title: &str) -> Self {
+        Self { title: title.to_owned() }
+    }
+
+    /// Prints the title between a sequency of "=".
+    /// 
+    /// ```no_run
+    /// # use crate::interface::styles::navigation::Title;
+    /// # fn main() {
+    /// Title::new("My Title").title_box().unwrap();
+    /// # }
+    /// ```
+    /// Prints:
+    /// ```no_run
+    /// /*
+    ///     ========
+    ///     My Title
+    ///     ========
+    /// */
+    /// ```
+    /// 
+    /// The title is formatted in `bold`. It cannot be changed
+    /// in the present moment.
+    pub fn title_box(&self) -> Result<(), std::io::Error> {
+        let top_bottom = "=".repeat(self.title.len());
+        let top_bottom = format!("  {top_bottom}");
+        let content = format!("  {}", self.title);
+        let content = format!(
+            "{top_bottom}\r\n\
+            {content}\r\n\
+            {top_bottom}\r\n\r\n",
+        );
     
-    execute!(out, SetAttribute(Bold))?;
-    write!(out, "{content}")?;
-    out.flush()?;
-    execute!(out, SetAttribute(Reset))?;
-    
-    Ok(())
+        let mut out = stdout();
+        
+        execute!(out, SetAttribute(Bold))?;
+        write!(out, "{content}")?;
+        out.flush()?;
+        execute!(out, SetAttribute(Reset))?;
+        
+        Ok(())
+    }
 }
 
 pub fn colorize_text(color: Color, content: &str) -> Result<(), std::io::Error> {

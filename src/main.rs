@@ -3,7 +3,7 @@ use std::io;
 use crossterm::terminal;
 
 use interface::navigation;
-use crate::services::Service;
+use crate::{interface::styles::Title, services::Service};
 
 mod hero;
 mod sounds;
@@ -26,9 +26,7 @@ fn main() -> io::Result<()> {
     loop {
         helpers::clear_terminal()?;
         
-        let title = "THE HERO JOURNEY";
-        interface::styles::title_box(title.len(), title)?;
-        
+        Title::new("THE HERO JOURNEY").title_box()?;
         let option = navigation::select(&options, 4)?;
 
         match option {
