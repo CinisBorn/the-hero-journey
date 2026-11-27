@@ -21,6 +21,12 @@ pub fn clear_terminal_line(cursor: u16) -> Result<(), std::io::Error> {
     Ok(())
 }
 
+/// Finish the process with a status code of `0` (no error).
+pub fn finish_with_sucess() -> Result<(), std::io::Error> {
+    terminal::disable_raw_mode()?;
+    process::exit(0)
+}
+
 /// Counts the content lines.
 /// 
 /// It's important for preventing terminal cleaning mistakes
@@ -59,7 +65,7 @@ pub fn get_user_input(message: &str) -> Result<String, std::io::Error> {
                     effects.keypress();
                 },
                 event::KeyCode::Enter => break Ok(buf),
-                event::KeyCode::Esc => process::exit(0),
+                event::KeyCode::Esc => finish_with_sucess()?,
                 _ => {}
             }
         }
