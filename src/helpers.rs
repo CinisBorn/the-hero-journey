@@ -1,4 +1,7 @@
 use crossterm::{execute, terminal, cursor};
+use crossterm::style::Color;
+
+use crate::interface::styles;
 
 /// Clear the terminal and move the cursor to top-left.
 pub fn clear_terminal() -> Result<(), std::io::Error> {
@@ -35,6 +38,24 @@ pub fn count_lines(content: &str) -> usize {
     content.matches("\n").count() + 1
 }
 
+/// Prints the content on terminal.
+/// 
+/// It remove the boilerplate of:
+/// ```no_run
+/// let mut out = stdout();
+/// 
+/// write!(out, "{content}")?;
+/// out.flush()?;
+/// ```
+pub fn print_content(content: &str) -> Result<(), std::io::Error> {
+    let mut out = stdout();
+    
+    write!(out, "{content}")?;
+    out.flush()?;
+
+    Ok(())
+}
+
 use crate::sounds;
 use crate::helpers;
 
@@ -51,7 +72,9 @@ pub fn get_user_input(message: &str) -> Result<String, std::io::Error> {
     loop {
         helpers::clear_terminal()?;
 
-        write!(stdout(), "{message}: {}\r\n", buf)?;
+        print_content(message)?;
+        styles::colorize_text(Color::Yellow, format!("{}\r\n", buf).as_str())?;
+        
         stdout().flush()?;
         
         if let Event::Key(event) = event::read()? {
