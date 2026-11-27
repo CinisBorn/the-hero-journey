@@ -1,6 +1,12 @@
 use std::io::{Write, stdout};
-use crossterm::{
-    execute, style::{Attribute::{self, Bold, Reset}, ResetColor, SetAttribute},
+
+use crossterm::execute;
+use crossterm::style::{Attribute::{Bold, Reset}};
+use crossterm::style::{
+    Color,
+    ResetColor, 
+    SetAttribute, 
+    SetForegroundColor
 };
 
 pub fn title_box(width: usize, content: &str) -> Result<(), std::io::Error> {
@@ -19,6 +25,16 @@ pub fn title_box(width: usize, content: &str) -> Result<(), std::io::Error> {
     write!(out, "{content}")?;
     out.flush()?;
     execute!(out, SetAttribute(Reset))?;
+    
+    Ok(())
+}
+
+pub fn colorize_text(color: Color, content: &str) -> Result<(), std::io::Error> {
+    let mut out = stdout();
+
+    execute!(out, SetForegroundColor(color))?;
+    write!(out, "{content}")?;
+    execute!(out, ResetColor)?;
     
     Ok(())
 }

@@ -5,6 +5,7 @@ use crossterm::event;
 use crossterm::event::Event;
 
 use crate::helpers;
+use crate::interface::styles;
 
 /// Prints the `options` on terminal and allow the user
 /// selects some of options using the keyboard (UP or Down keys)
@@ -16,7 +17,11 @@ pub fn select<'a>(options: &'a Vec<&str>, cursor: u16) -> Result<&'a str, std::i
        
         for (idx, value) in options.iter().enumerate() {
             if idx == selected {
-                write!(stdout(), "> {}\r\n", value)?;
+                
+                styles::colorize_text(
+                    crossterm::style::Color::Cyan, 
+                    format!("> {}\r\n", *value).as_str()
+                )?;
             }  
             else {
                 write!(stdout(), "  {}\r\n", value)?;
