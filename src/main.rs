@@ -1,10 +1,8 @@
 use std::io;
-use std::io::{stdout, Write};
 
 use crossterm::terminal;
 
 use interface::navigation;
-
 use crate::services::Service;
 
 mod hero;
@@ -24,8 +22,11 @@ fn main() -> io::Result<()> {
     
     loop {
         helpers::clear_terminal()?;
-        write!(stdout(), "======= THE HERO JOURNEY =======\r\n\r\n")?;
-        let option = navigation::select(&options, 2)?;
+        
+        let title = "THE HERO JOURNEY";
+        interface::styles::title_box(title.len(), title)?;
+        
+        let option = navigation::select(&options, 4)?;
 
         match option {
             "Create new hero" => {
