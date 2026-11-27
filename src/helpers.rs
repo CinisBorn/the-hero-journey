@@ -1,7 +1,10 @@
 use crossterm::{execute, terminal, cursor};
 use crossterm::style::Color;
 
+use crate::helpers::traits::TextUtilities;
 use crate::interface::styles;
+
+pub mod traits;
 
 /// Clear the terminal and move the cursor to top-left.
 pub fn clear_terminal() -> Result<(), std::io::Error> {
@@ -74,10 +77,7 @@ pub fn get_user_input(message: &str) -> Result<String, std::io::Error> {
 
         print_content(message)?;
         
-        styles::Text::new(
-            format!("{}\r\n", buf).as_str(), 
-            Color::Yellow
-        ).colorize_text()?;
+        styles::Text::new(&buf.with_crlf(), Color::Yellow).colorize_text()?;
   
         stdout().flush()?;
         

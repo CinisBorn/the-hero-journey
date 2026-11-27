@@ -4,7 +4,7 @@ use std::io::stdout;
 use crossterm::event;
 use crossterm::event::Event;
 
-use crate::helpers;
+use crate::helpers::{self, traits::TextUtilities};
 use crate::interface::styles;
 
 /// Prints the `options` on terminal and allow the user
@@ -19,7 +19,7 @@ pub fn select<'a>(options: &'a Vec<&str>, cursor: u16) -> Result<&'a str, std::i
             if idx == selected {
 
                 styles::Text::new(
-                    format!("> {}\r\n", *value).as_str(), 
+                    &value.with_crlf(), 
                     crossterm::style::Color::Cyan
                 ).colorize_text()?;
             }  
