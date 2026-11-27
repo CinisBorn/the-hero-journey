@@ -16,7 +16,10 @@ mod tasks;
 
 fn main() -> io::Result<()> {
     let services = Service::default();
-    let options = vec!["Create new hero", "Load save"];
+    let options = vec![
+        "Create new hero", "Load save",
+        "Exit"
+    ];
 
     terminal::enable_raw_mode()?;
     
@@ -36,9 +39,8 @@ fn main() -> io::Result<()> {
             "Load save" => {
                 services.load_save()?;
             },
-            _ => {
-                break
-            }
+            "Exit" => break,
+            _ => {}
         }
     }
     

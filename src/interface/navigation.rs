@@ -1,8 +1,10 @@
 use std::io::Write;
 use std::io::stdout;
+use std::process;
 
 use crossterm::event;
 use crossterm::event::Event;
+use crossterm::terminal;
 
 use crate::helpers;
 use crate::interface::styles;
@@ -38,8 +40,12 @@ pub fn select<'a>(options: &'a Vec<&str>, cursor: u16) -> Result<&'a str, std::i
                 },
                 event::KeyCode::Enter => {
                     break Ok(options[selected])
-                }
-                _ => break Ok("")
+                },
+                event::KeyCode::Esc => {
+                    terminal::disable_raw_mode()?;
+                    process::exit(0);
+                },
+                _ => {}
             }
         }
     }
