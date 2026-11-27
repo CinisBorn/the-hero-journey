@@ -26,7 +26,7 @@ fn main() -> io::Result<()> {
     loop {
         helpers::clear_terminal()?;
         
-        Title::new("THE HERO JOURNEY").title_box()?;
+        Title::new("THE HERO JOURNEY").banner_style()?;
         let option = navigation::select(&options, 4)?;
 
         match option {

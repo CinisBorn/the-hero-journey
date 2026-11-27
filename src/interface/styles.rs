@@ -27,7 +27,7 @@ impl Title {
     /// ```no_run
     /// # use crate::interface::styles::navigation::Title;
     /// # fn main() {
-    /// Title::new("My Title").title_box().unwrap();
+    /// Title::new("My Title").banner_style().unwrap();
     /// # }
     /// ```
     /// Prints:
@@ -41,7 +41,7 @@ impl Title {
     /// 
     /// The title is formatted in `bold`. It cannot be changed
     /// in the present moment.
-    pub fn title_box(&self) -> Result<(), std::io::Error> {
+    pub fn banner_style(&self) -> Result<(), std::io::Error> {
         let top_bottom = "=".repeat(self.title.len());
         let top_bottom = format!("  {top_bottom}");
         let content = format!("  {}", self.title);

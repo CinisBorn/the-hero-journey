@@ -48,7 +48,7 @@ impl Service {
 
         helpers::clear_terminal()?;
 
-        Title::new("Load hero save").title_box()?;
+        Title::new("Load hero save").banner_style()?;
 
         let opt  = select(&hero_names, 4)?;
         let hero = heroes
