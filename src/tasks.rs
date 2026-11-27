@@ -6,7 +6,9 @@ pub struct Task {
     pub name: String,
     pub details: String, 
     pub dificulty: String,
+    pub created_at: String,
     pub owner: String,
+    pub completed: u32
 }
 
 impl Task {
@@ -34,7 +36,9 @@ impl Task {
             name,
             details,
             dificulty: dificulty.to_owned(),
-            owner
+            owner,
+            created_at: String::default(),
+            completed: u32::default()
         }
     }
 }

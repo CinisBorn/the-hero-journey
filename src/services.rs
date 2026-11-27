@@ -1,6 +1,7 @@
 use std::process;
 use std::io::{Write, stdout};
 
+use crate::helpers::traits::TextUtilities;
 use crate::interface::styles::Title;
 use crate::interface::navigation::select;
 use crate::helpers;
@@ -74,14 +75,17 @@ impl Service {
 
             let hero_info = format!("\
                 Hero's name: {}\r\n\
-                Hero's goal: {}\r\n\
+                Hero's goal: {}\r\n\r\n\
                 ", hero.name, hero.goal
             );
 
-            let len = helpers::count_lines(&hero_info);
             write!(stdout(), "{}", hero_info)?;
             
-            let option = select(&options, len as u16)?;
+            let number_of_lines = helpers::count_lines(&hero_info);
+            let number_of_tasks = self.show_tasks(&hero.name)?;
+            let cursor_position = (number_of_lines + number_of_tasks) as u16;
+            
+            let option = select(&options, cursor_position)?;
             
             match option {
                 "Exit to menu" => break Ok(()),
@@ -93,5 +97,16 @@ impl Service {
                 _ => {}
             }
         }
+    }
+    
+    pub fn show_tasks(&self, hero: &str) -> Result<usize, std::io::Error> {
+        let tasks = self.conn.get_tasks(hero);
+        let len = tasks.len();
+        
+        for task in tasks {
+            helpers::print_content(&task.name.with_crlf())?;
+        }
+
+        Ok(len)
     }
 }

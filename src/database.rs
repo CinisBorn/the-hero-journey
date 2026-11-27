@@ -141,4 +141,31 @@ impl Database {
             ]
         ).unwrap();
     }
+    pub fn get_tasks(&self, hero: &str) -> Vec<Task> {
+        let mut stmt = self.conn.prepare(
+            "SELECT 
+            name, details, completed, 
+            created_at, difficulty, hero
+            FROM tasks WHERE hero = ?1"
+        ).unwrap();
+
+        let res = stmt.query_map([hero], |row| {
+            Ok(Task {
+                name: row.get(0).unwrap(),
+                details: row.get(1).unwrap(),
+                completed: row.get(2).unwrap(),
+                created_at: row.get(3).unwrap(),
+                dificulty: row.get(4).unwrap(),
+                owner: row.get_unwrap(5)
+            })
+        }).unwrap();
+
+        let mut tasks = Vec::new();
+
+        for task in res {
+            tasks.push(task.unwrap());
+        }
+
+        tasks
+    }
 }
