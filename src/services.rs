@@ -1,7 +1,7 @@
 use std::process;
 use std::io::{Write, stdout};
 
-use crate::helpers;
+use crate::{helpers, interface};
 use crate::{
     database::Database,
     hero::Hero,
@@ -48,8 +48,11 @@ impl Service {
             .collect::<Vec<&str>>();
 
         helpers::clear_terminal()?;
+
+        let title = "Load hero save";
+        interface::styles::title_box(title.len(), title)?;
         
-        let opt  = select(&hero_names, 0)?;
+        let opt  = select(&hero_names, 4)?;
         let hero = heroes
             .iter()
             .find(|hero| hero.name == opt);
