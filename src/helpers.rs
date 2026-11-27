@@ -73,8 +73,12 @@ pub fn get_user_input(message: &str) -> Result<String, std::io::Error> {
         helpers::clear_terminal()?;
 
         print_content(message)?;
-        styles::colorize_text(Color::Yellow, format!("{}\r\n", buf).as_str())?;
         
+        styles::Text::new(
+            format!("{}\r\n", buf).as_str(), 
+            Color::Yellow
+        ).colorize_text()?;
+  
         stdout().flush()?;
         
         if let Event::Key(event) = event::read()? {

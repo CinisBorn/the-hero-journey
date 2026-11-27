@@ -17,11 +17,11 @@ pub fn select<'a>(options: &'a Vec<&str>, cursor: u16) -> Result<&'a str, std::i
        
         for (idx, value) in options.iter().enumerate() {
             if idx == selected {
-                
-                styles::colorize_text(
-                    crossterm::style::Color::Cyan, 
-                    format!("> {}\r\n", *value).as_str()
-                )?;
+
+                styles::Text::new(
+                    format!("> {}\r\n", *value).as_str(), 
+                    crossterm::style::Color::Cyan
+                ).colorize_text()?;
             }  
             else {
                 write!(stdout(), "  {}\r\n", value)?;

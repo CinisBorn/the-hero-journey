@@ -62,12 +62,26 @@ impl Title {
     }
 }
 
-pub fn colorize_text(color: Color, content: &str) -> Result<(), std::io::Error> {
-    let mut out = stdout();
+pub struct Text {
+    content: String,
+    color: Color
+}
 
-    execute!(out, SetForegroundColor(color))?;
-    write!(out, "{content}")?;
-    execute!(out, ResetColor)?;
+impl Text {
+    pub fn new(content: &str, color: Color) -> Self {
+        Self {
+            content: content.to_owned(),
+            color
+        }
+    }
     
-    Ok(())
+    pub fn colorize_text(&self) -> Result<(), std::io::Error> {
+        let mut out = stdout();
+    
+        execute!(out, SetForegroundColor(self.color))?;
+        write!(out, "{}", self.content)?;
+        execute!(out, ResetColor)?;
+        
+        Ok(())
+    }
 }
