@@ -52,13 +52,12 @@ impl Service {
         let opt  = select(&hero_names, 0)?;
         let hero = heroes
             .iter()
-            .find(|hero| hero.name == opt)
-            .unwrap_or_else(|| {
-                eprintln!("Invalid Option");
-                process::exit(1)
-            }); 
+            .find(|hero| hero.name == opt);
+        
 
-        self.start_journey(hero)?;
+        if let Some(hero) = hero {
+            self.start_journey(hero)?;
+        } 
 
         Ok(())
     }
