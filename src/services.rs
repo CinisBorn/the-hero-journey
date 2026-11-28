@@ -68,7 +68,10 @@ impl Service {
     /// hero information on terminal and 
     /// asking for the next action.
     pub fn start_journey(&self, hero: &Hero) -> Result<(), std::io::Error> {
-        let options = vec!["Create new task", "Exit to menu"];
+        let options = vec![
+            "Create new task", "Select task",
+            "Exit to menu",
+        ];
 
         loop {
             helpers::clear_terminal()?;
@@ -83,8 +86,7 @@ impl Service {
             self.show_number_of_tasks(&hero.name)?;
             
             let number_of_lines = helpers::count_lines(&hero_info);
-            let number_of_tasks = self.show_tasks(&hero.name)?;
-            let cursor_position = (number_of_lines + number_of_tasks) as u16;
+            let cursor_position = (number_of_lines) as u16;
             
             let option = select(&options, cursor_position)?;
             
@@ -94,21 +96,31 @@ impl Service {
                     use crate::tasks;
                     let task = tasks::Task::new(hero.name.to_owned());
                     self.conn.insert_task(&task);
-                }
+                },
+                "Select task" => self.show_tasks(&hero.name)?,
                 _ => {}
             }
         }
     }
     
-    pub fn show_tasks(&self, hero: &str) -> Result<usize, std::io::Error> {
-        let tasks = self.conn.get_tasks(hero);
-        let len = tasks.len();
-        
-        for task in tasks {
-            helpers::print_content(&task.name.with_crlf())?;
-        }
+    pub fn show_tasks(&self, hero: &str) -> Result<(), std::io::Error> {
+        helpers::clear_terminal()?;
 
-        Ok(len)
+        let tasks = self
+            .conn
+            .get_tasks(hero);
+        let tasks_names: Vec<&str> = tasks
+            .iter()
+            .map(|task| task.name.as_str())
+            .collect();
+
+        if tasks_names.is_empty() {
+            return Ok(())
+        } else {
+            let _ = select(&tasks_names, 0)?;
+        }
+        
+        Ok(())
     }
 
     fn show_number_of_tasks(&self, hero_name: &str) -> Result<(), std::io::Error> {

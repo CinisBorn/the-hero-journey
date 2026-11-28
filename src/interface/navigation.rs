@@ -19,7 +19,7 @@ pub fn select<'a>(options: &'a Vec<&str>, cursor: u16) -> Result<&'a str, std::i
             if idx == selected {
 
                 styles::Text::new(
-                    &format!("> {}", value.with_crlf()), 
+                    &format!("> {}", value.with_crlf()),
                     crossterm::style::Color::Cyan
                 ).colorize_text()?;
             }  
