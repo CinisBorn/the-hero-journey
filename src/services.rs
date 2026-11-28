@@ -74,8 +74,8 @@ impl Service {
             helpers::clear_terminal()?;
 
             let hero_info = format!("\
-                Hero's name: {}\r\n\
-                Hero's goal: {}\r\n\r\n\
+                -> Hero's name: {}\r\n\
+                -> Hero's goal: {}\r\n\r\n\
                 ", hero.name, hero.goal
             );
 
