@@ -168,4 +168,14 @@ impl Database {
 
         tasks
     }
+    
+    pub fn hero_tasks_number(&self, hero_name: &str) -> i64 {
+        let res: i64 = self.conn.query_row(
+            "SELECT COUNT(*) FROM tasks WHERE hero = ?1", 
+            [hero_name], 
+            |row| row.get(0)
+        ).unwrap();
+
+        res
+    }
 }
