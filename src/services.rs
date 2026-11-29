@@ -1,7 +1,6 @@
 use std::process;
 use std::io::{Write, stdout};
 
-use crossterm::event::{self, Event};
 use crossterm::terminal;
 
 use crate::helpers::traits::TextUtilities;
