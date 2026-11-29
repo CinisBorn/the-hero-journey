@@ -12,6 +12,7 @@ Audio assets are sourced from external libraries and are used in accordance with
 - `gameover.wav` by [heyheytheree](https://freesound.org/people/heyheytheree/) (license: [Attribution 4.0](https://creativecommons.org/licenses/by/4.0/))
 - `ring.mp3` by [gh0stfounder](https://freesound.org/people/gh0stfounder/) (license:[Creative Commons 0](http://creativecommons.org/publicdomain/zero/1.0/))
 - `keypress.wav` by [BaggoNotes](https://freesound.org/people/BaggoNotes/) (license: [Creative Commons 0](http://creativecommons.org/publicdomain/zero/1.0/))
+- `error.flac` by [plasterbrain ](https://freesound.org/people/plasterbrain/)(license: [Creative Commons 0](http://creativecommons.org/publicdomain/zero/1.0/))
 
 ## License
 

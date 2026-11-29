@@ -29,6 +29,14 @@ impl AudioManager {
     
         self.player.append(decode);
     }
+
+    pub fn error(&self) {
+        self.player.stop();
+        let effect = File::open("./sounds/error.flac").unwrap();
+        let source = Decoder::try_from(effect).unwrap();
+
+        self.player.append(source);
+    }
 }
 
 

@@ -81,9 +81,11 @@ impl Database {
 
             match code {
                 rusqlite::ErrorCode::ConstraintViolation => {
-                    eprintln!("A hero with this name already exists");
-                    helpers::application::finish_with_game_over(1)
-                        .expect("Failed to finish the process correctly");
+                    let audio = sounds::AudioManager::new();
+                    println!("A hero with this name already exists");
+
+                    audio.error();
+                    std::thread::sleep(std::time::Duration::from_secs(2));
                 },
                 _ => {
                     eprintln!(
