@@ -1,6 +1,6 @@
 use std::process;
 
-use rusqlite::Connection;
+use rusqlite::{Connection, ErrorCode};
 
 use crate::hero::Hero;
 use crate::error::OperationError;
@@ -131,7 +131,7 @@ impl Database {
 // Tasks related implementation
 impl Database {
     pub fn insert_task(&self, task: &Task) {
-        self.conn.execute(
+        let res = self.conn.execute(
             "INSERT INTO tasks 
             (name, details, difficulty, hero)
             VALUES (?1, ?2, ?3, ?4)", 
@@ -141,7 +141,30 @@ impl Database {
                 task.dificulty.to_owned(), 
                 task.owner.to_owned()
             ]
-        ).unwrap();
+        );
+
+        if let Err(err) = res {
+            let err_code = err
+                .sqlite_error_code()
+                .expect("Failed to get the error code");
+
+            if let ErrorCode::ConstraintViolation = err_code {
+                let audio = sounds::AudioManager::new();
+                println!("A task with this name already exists");
+
+                audio.error();
+                std::thread::sleep(std::time::Duration::from_secs(2));
+            } else {
+                eprintln!(
+                    "There was an error. Please try again later:\n\
+                    {err}\n Report the issue at: \
+                    https://github.com/CinisBorn/hero-journey"
+                );
+
+                helpers::application::finish_with_game_over(1)
+                    .expect("Failed to finish the process correctly");
+            }
+        }
     }
     pub fn get_tasks(&self, hero: &str) -> Vec<Task> {
         let mut stmt = self.conn.prepare(

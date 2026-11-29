@@ -17,11 +17,11 @@ impl Task {
     /// If any adjacent I/O error occur, the error is printed on
     /// terminal and the process exits with an error code `1`.
     pub fn new(owner: String) -> Self {
-        let name = get_user_input("Enter the task name:").unwrap_or_else(|err| {
+        let name = get_user_input("Enter the task name: ").unwrap_or_else(|err| {
             eprintln!("Something goes wrong: {}", err.to_string());
             process::exit(1)
         });
-        let details = get_user_input("Enter the task details:").unwrap_or_else(|err| {
+        let details = get_user_input("Enter the task details: ").unwrap_or_else(|err| {
             eprintln!("Something goes wrong: {}", err.to_string());
             process::exit(1)
         });
