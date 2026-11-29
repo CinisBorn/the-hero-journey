@@ -39,7 +39,7 @@ pub fn select<'a>(options: &'a Vec<&str>, cursor: u16) -> Result<&'a str, std::i
                 event::KeyCode::Enter => {
                     break Ok(options[selected])
                 },
-                event::KeyCode::Esc => helpers::finish_with_sucess()?,
+                event::KeyCode::Esc => helpers::finish_with_status_code(0)?,
                 _ => {}
             }
         }

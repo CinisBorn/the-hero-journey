@@ -28,9 +28,9 @@ pub fn clear_terminal_line(cursor: u16) -> Result<(), std::io::Error> {
 }
 
 /// Finish the process with a status code of `0` (no error).
-pub fn finish_with_sucess() -> Result<(), std::io::Error> {
+pub fn finish_with_status_code(code: i32) -> Result<(), std::io::Error> {
     terminal::disable_raw_mode()?;
-    process::exit(0)
+    process::exit(code)
 }
 
 /// Counts the content lines.
@@ -92,7 +92,7 @@ pub fn get_user_input(message: &str) -> Result<String, std::io::Error> {
                     effects.keypress();
                 },
                 event::KeyCode::Enter => break Ok(buf),
-                event::KeyCode::Esc => finish_with_sucess()?,
+                event::KeyCode::Esc => finish_with_status_code(0)?,
                 _ => {}
             }
         }
