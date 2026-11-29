@@ -1,6 +1,9 @@
 use std::process;
 use std::io::{Write, stdout};
 
+use crossterm::event::{self, Event};
+use crossterm::terminal;
+
 use crate::helpers::traits::TextUtilities;
 use crate::interface::styles::Title;
 use crate::interface::navigation::select;
@@ -117,7 +120,29 @@ impl Service {
         if tasks_names.is_empty() {
             return Ok(())
         } else {
-            let _ = select(&tasks_names, 0)?;
+            let opt  = select(&tasks_names, 0)?;
+            let task = tasks
+                .iter()
+                .find(|task| task.name == opt)
+                .unwrap_or_else(|| {
+                    eprintln!("Task not found");
+                    terminal::disable_raw_mode().unwrap();
+                    process::exit(1)
+                });
+
+            helpers::clear_terminal()?;
+            print_content(&format!("\
+                -> Task name: {}\r\n\
+                -> Task details:\r\n\r\n {}\r\n\r\n\
+                -> Task created at: {}\r\n\
+                -> Times completed: {}\r\n\
+                -> Task Dificulty: {}\r\n",
+                task.name, task.details, 
+                task.created_at, task.completed,
+                task.dificulty
+            ))?;
+
+            Self::handle_task()?;
         }
         
         Ok(())
@@ -129,6 +154,13 @@ impl Service {
         
         print_content(&message.with_crlf())?;
 
+        Ok(())
+    }
+
+    fn handle_task() -> Result<(), std::io::Error> {
+        let opts = vec!["Completed", "Deleted", "Exit"];
+        let _ = select(&opts, 9)?;
+        
         Ok(())
     }
 }
