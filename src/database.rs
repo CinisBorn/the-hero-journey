@@ -185,4 +185,12 @@ impl Database {
             [task_name]
         ).unwrap();
     }
+
+    pub fn task_completed(&self, task_name: &str) {
+        self.conn.execute(
+            "UPDATE tasks SET completed = completed + 1
+            WHERE name = ?1", 
+            [task_name]
+        ).unwrap();
+    }
 }

@@ -162,6 +162,7 @@ impl Service {
 
         match opt {
             "Delete" => self.conn.delete_task(task_name),
+            "Completed" => self.conn.task_completed(task_name),
             _ => {}
         }
         
