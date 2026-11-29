@@ -3,8 +3,7 @@ use std::process;
 use rusqlite::{Connection, ErrorCode};
 
 use crate::hero::Hero;
-use crate::error::OperationError;
-use crate::{helpers, sounds};
+use crate::error::{OperationError, DatabaseError};
 use crate::tasks::Task;
 
 pub struct Database {
@@ -74,28 +73,17 @@ impl Database {
             (name, goal)
         );
 
-        if let Err(value) = res {
-            let code = value
+        if let Err(err) = res {
+            let err_code = err
                 .sqlite_error_code()
                 .expect("Error code");
 
-            match code {
+            match err_code {
                 rusqlite::ErrorCode::ConstraintViolation => {
-                    let audio = sounds::AudioManager::new();
-                    println!("A hero with this name already exists");
-
-                    audio.error();
-                    std::thread::sleep(std::time::Duration::from_secs(2));
+                    err_code.constraint_error("A hero with this name already exists");
                 },
                 _ => {
-                    eprintln!(
-                        "There was an error. Please try again later:\n\
-                        {value}\n Report the issue at: \
-                        https://github.com/CinisBorn/hero-journey"
-                    );
-
-                    helpers::application::finish_with_game_over(1)
-                        .expect("Failed to finish the process correctly");
+                    err_code.generic_error(&err.to_string());
                 }
             }
         }
@@ -149,20 +137,9 @@ impl Database {
                 .expect("Failed to get the error code");
 
             if let ErrorCode::ConstraintViolation = err_code {
-                let audio = sounds::AudioManager::new();
-                println!("A task with this name already exists");
-
-                audio.error();
-                std::thread::sleep(std::time::Duration::from_secs(2));
+                err_code.constraint_error("A task with this name already exists");
             } else {
-                eprintln!(
-                    "There was an error. Please try again later:\n\
-                    {err}\n Report the issue at: \
-                    https://github.com/CinisBorn/hero-journey"
-                );
-
-                helpers::application::finish_with_game_over(1)
-                    .expect("Failed to finish the process correctly");
+                err_code.generic_error(&err.to_string());
             }
         }
     }
