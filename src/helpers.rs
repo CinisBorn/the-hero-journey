@@ -5,6 +5,7 @@ use crate::helpers::traits::TextUtilities;
 use crate::interface::styles;
 
 pub mod traits;
+pub mod application;
 
 /// Clear the terminal and move the cursor to top-left.
 pub fn clear_terminal() -> Result<(), std::io::Error> {

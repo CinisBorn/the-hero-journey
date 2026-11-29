@@ -4,7 +4,7 @@ use rusqlite::Connection;
 
 use crate::hero::Hero;
 use crate::error::OperationError;
-use crate::sounds;
+use crate::{helpers, sounds};
 use crate::tasks::Task;
 
 pub struct Database {
@@ -82,8 +82,8 @@ impl Database {
             match code {
                 rusqlite::ErrorCode::ConstraintViolation => {
                     eprintln!("A hero with this name already exists");
-                    sounds::gameover();
-                    process::exit(1)
+                    helpers::application::finish_with_game_over(1)
+                        .expect("Failed to finish the process correctly");
                 },
                 _ => {
                     eprintln!(
@@ -92,8 +92,8 @@ impl Database {
                         https://github.com/CinisBorn/hero-journey"
                     );
 
-                    sounds::gameover();
-                    process::exit(1)
+                    helpers::application::finish_with_game_over(1)
+                        .expect("Failed to finish the process correctly");
                 }
             }
         }
