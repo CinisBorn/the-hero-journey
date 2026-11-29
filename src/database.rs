@@ -178,4 +178,11 @@ impl Database {
 
         res
     }
+
+    pub fn delete_task(&self, task_name: &str) {
+        self.conn.execute(
+            "DELETE FROM tasks WHERE name = ?1", 
+            [task_name]
+        ).unwrap();
+    }
 }

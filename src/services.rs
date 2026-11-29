@@ -141,7 +141,7 @@ impl Service {
                 task.dificulty
             ))?;
 
-            Self::handle_task()?;
+            self.handle_task(&task.name)?;
         }
         
         Ok(())
@@ -156,9 +156,14 @@ impl Service {
         Ok(())
     }
 
-    fn handle_task() -> Result<(), std::io::Error> {
-        let opts = vec!["Completed", "Deleted", "Exit"];
-        let _ = select(&opts, 9)?;
+    fn handle_task(&self, task_name: &str) -> Result<(), std::io::Error> {
+        let opts = vec!["Completed", "Delete", "Exit"];
+        let opt = select(&opts, 9)?;
+
+        match opt {
+            "Delete" => self.conn.delete_task(task_name),
+            _ => {}
+        }
         
         Ok(())
     }
