@@ -75,6 +75,8 @@ impl Service {
         loop {
             helpers::clear_terminal()?;
 
+            Title::new("HERO INFORMATION").banner_style()?;
+
             let hero_info = format!("\
                   {:>1} Hero's name: {}\r\n\
                   {:>1} Hero's goal: {}\r\n\r\n\
@@ -85,7 +87,7 @@ impl Service {
             self.show_number_of_tasks(&hero.name)?;
             
             let number_of_lines = helpers::count_lines(&hero_info);
-            let cursor_position = (number_of_lines + 1) as u16;
+            let cursor_position = (number_of_lines + 5) as u16;
             
             let option = select(&options, cursor_position)?;
             
