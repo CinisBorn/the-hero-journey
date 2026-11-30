@@ -27,7 +27,7 @@ impl Task {
         });
 
         let options = vec!["Easy", "Medium", "Hard"];
-        let dificulty = select(&options, 0).unwrap_or_else(|err| {
+        let dificulty = select(&options, 2).unwrap_or_else(|err| {
             eprintln!("Something goes wrong: {}", err.to_string());
             process::exit(1)
         });
