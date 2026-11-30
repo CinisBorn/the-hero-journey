@@ -4,6 +4,7 @@ use std::io::stdout;
 use crossterm::event;
 use crossterm::event::Event;
 
+use crate::helpers::application;
 use crate::helpers::{self, traits::TextUtilities};
 use crate::interface::styles;
 
@@ -39,7 +40,7 @@ pub fn select<'a>(options: &'a Vec<&str>, cursor: u16) -> Result<&'a str, std::i
                 event::KeyCode::Enter => {
                     break Ok(options[selected])
                 },
-                event::KeyCode::Esc => helpers::finish_with_status_code(0)?,
+                event::KeyCode::Esc => application::finish_with_status_code(0)?,
                 _ => {}
             }
         }
