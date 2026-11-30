@@ -4,6 +4,7 @@ use crate::hero::Hero;
 use crate::error::DatabaseError;
 use crate::tasks::Task;
 use crate::helpers::application;
+use crate::helpers::application::finish_process_with_error;
 
 pub struct Database {
     conn: Connection,
@@ -150,24 +151,32 @@ impl Database {
             }
         }
     }
+    
     pub fn get_tasks(&self, hero: &str) -> Vec<Task> {
         let mut stmt = self.conn.prepare(
             "SELECT 
             name, details, completed, 
             created_at, difficulty, hero
             FROM tasks WHERE hero = ?1"
-        ).unwrap();
-
+        ).unwrap_or_else(|err| finish_process_with_error(err));
+        
         let res = stmt.query_map([hero], |row| {
+            let name       = row.get(0).unwrap_or_else(|err| finish_process_with_error(err));
+            let details    = row.get(1).unwrap_or_else(|err| finish_process_with_error(err));
+            let completed  = row.get(2).unwrap_or_else(|err| finish_process_with_error(err));
+            let created_at = row.get(3).unwrap_or_else(|err| finish_process_with_error(err));
+            let dificulty  = row.get(4).unwrap_or_else(|err| finish_process_with_error(err));
+            let owner      = row.get(5).unwrap_or_else(|err| finish_process_with_error(err));
+            
             Ok(Task {
-                name: row.get(0).unwrap(),
-                details: row.get(1).unwrap(),
-                completed: row.get(2).unwrap(),
-                created_at: row.get(3).unwrap(),
-                dificulty: row.get(4).unwrap(),
-                owner: row.get_unwrap(5)
+                name,
+                details,
+                completed,
+                created_at,
+                dificulty,
+                owner
             })
-        }).unwrap();
+        }).unwrap_or_else(|err| finish_process_with_error(err));
 
         let mut tasks = Vec::new();
 
