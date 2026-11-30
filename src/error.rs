@@ -18,8 +18,6 @@ impl std::fmt::Display for OperationError {
     }
 }
 
-use rusqlite::ErrorCode;
-
 use crate::sounds;
 use crate::helpers;
 
@@ -63,4 +61,4 @@ pub trait DatabaseError {
     }
 }
 
-impl DatabaseError for ErrorCode {}
+impl DatabaseError for rusqlite::Error {}

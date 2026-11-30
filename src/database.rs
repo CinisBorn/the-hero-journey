@@ -80,10 +80,10 @@ impl Database {
 
             match err_code {
                 rusqlite::ErrorCode::ConstraintViolation => {
-                    err_code.constraint_error("A hero with this name already exists");
+                    err.constraint_error("A hero with this name already exists");
                 },
                 _ => {
-                    err_code.generic_error(&err.to_string());
+                    err.generic_error(&err.to_string());
                 }
             }
         }
@@ -137,9 +137,9 @@ impl Database {
                 .expect("Failed to get the error code");
 
             if let ErrorCode::ConstraintViolation = err_code {
-                err_code.constraint_error("A task with this name already exists");
+                err.constraint_error("A task with this name already exists");
             } else {
-                err_code.generic_error(&err.to_string());
+                err.generic_error(&err.to_string());
             }
         }
     }
