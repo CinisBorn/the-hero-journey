@@ -1,5 +1,4 @@
 use std::process;
-use std::io::{Write, stdout};
 
 use crossterm::terminal;
 
