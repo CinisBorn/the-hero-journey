@@ -1,3 +1,19 @@
+# Description
+
+The hero journey is a very simple CLI game for habit tracking.
+
+In the present moment, the player can create a new hero, load 
+saves, create tasks, complete tasks and so on...
+
+# Usage
+
+clone the repository, create a "database" folder at the root of 
+project if an error is triggered, run:
+
+```shell
+cargo run
+```
+
 # Audio Assets
 
 This project uses sound effects to enhance the user experience and provide audio feedback during gameplay.
