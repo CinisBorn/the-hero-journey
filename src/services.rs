@@ -76,16 +76,16 @@ impl Service {
             helpers::clear_terminal()?;
 
             let hero_info = format!("\
-                -> Hero's name: {}\r\n\
-                -> Hero's goal: {}\r\n\r\n\
-                ", hero.name, hero.goal
+                  {:>1} Hero's name: {}\r\n\
+                  {:>1} Hero's goal: {}\r\n\r\n\
+                ", "", hero.name, "", hero.goal
             );
 
-            write!(stdout(), "{}", hero_info)?;
+            helpers::print_content(&hero_info)?;
             self.show_number_of_tasks(&hero.name)?;
             
             let number_of_lines = helpers::count_lines(&hero_info);
-            let cursor_position = (number_of_lines) as u16;
+            let cursor_position = (number_of_lines + 1) as u16;
             
             let option = select(&options, cursor_position)?;
             
@@ -146,7 +146,7 @@ impl Service {
 
     fn show_number_of_tasks(&self, hero_name: &str) -> Result<(), std::io::Error> {
         let number_of_tasks = self.conn.hero_tasks_number(hero_name);
-        let message = format!("|- Total tasks: {} -|", number_of_tasks);
+        let message = format!("  |- Total tasks: {} -|", number_of_tasks);
         
         print_content(&message.with_crlf())?;
 
@@ -155,7 +155,7 @@ impl Service {
 
     fn handle_task(&self, task_name: &str) -> Result<(), std::io::Error> {
         let opts = vec!["Completed", "Delete", "Exit"];
-        let opt = select(&opts, 9)?;
+        let opt = select(&opts, 10)?;
 
         match opt {
             "Delete" => self.conn.delete_task(task_name),
