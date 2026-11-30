@@ -39,10 +39,7 @@ impl Service {
     /// Loads an hero save. Once the hero save is loaded, the
     /// hero information is showed on terminal.
     pub fn load_save(&self) -> Result<(), std::io::Error> {
-        let heroes = self.conn.get_heroes().unwrap_or_else(|err| {
-            eprintln!("Something goes wrong: {}", err.to_string());
-            process::exit(1)
-        });
+        let heroes = self.conn.get_heroes();
 
         let hero_names = heroes
             .iter()

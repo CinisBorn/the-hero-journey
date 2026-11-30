@@ -1,7 +1,7 @@
 use rusqlite::{Connection, ErrorCode};
 
 use crate::hero::Hero;
-use crate::error::{OperationError, DatabaseError};
+use crate::error::DatabaseError;
 use crate::tasks::Task;
 use crate::helpers::application;
 
@@ -83,21 +83,35 @@ impl Database {
     }
 
     #[allow(dead_code)]
-    pub fn get_heroes(&self) -> Result<Vec<Hero>, OperationError> {
-        let mut stmt = self.conn.prepare(
-            "SELECT name, goal FROM heroes"
-        ).map_err(|_| {
-            OperationError::InternalError
-        })?;
+    pub fn get_heroes(&self) -> Vec<Hero> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT name, goal FROM heroes")
+            .unwrap_or_else(|err| {
+                eprintln!("Internal error: {}", err);
+                application::finish_process_with_error(err);
+            });
 
         let rows = stmt.query_map([], |row| {
+            let name = row.get(0).unwrap_or_else(|err| {
+                eprintln!("Failed to get the hero name: {}", err);
+                application::finish_process_with_error(err);
+            });
+            let goal = row.get(1).unwrap_or_else(|err| {
+                eprintln!("Failed to get the hero goal: {}", err);
+                application::finish_process_with_error(err);
+            });
+            
             Ok(Hero {
-                name: row.get(0).unwrap(),
-                goal: row.get(1).unwrap()
+                name,
+                goal
             })
-        }).map_err(|_| {
-            OperationError::InternalError
-        })?;
+        });
+        
+        let rows = rows.unwrap_or_else(|err| {
+            eprintln!("Internal error: {}", err);
+            application::finish_process_with_error(err);
+        });
 
         let mut heroes = Vec::new();
 
@@ -105,7 +119,7 @@ impl Database {
             heroes.push(hero.unwrap());
         }
         
-        Ok(heroes)
+        heroes
     }
 }
 
