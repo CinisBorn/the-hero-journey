@@ -130,14 +130,14 @@ impl Service {
 
             helpers::clear_terminal()?;
             print_content(&format!("\
-                -> Task name: {}\r\n\
-                -> Task details:\r\n\r\n {}\r\n\r\n\
-                -> Task created at: {}\r\n\
-                -> Times completed: {}\r\n\
-                -> Task Dificulty: {}\r\n",
-                task.name, task.details, 
-                task.created_at, task.completed,
-                task.dificulty
+                {:>1} Task name: {}\r\n\
+                {:>1} Task details:\r\n\r\n   {}\r\n\r\n\
+                {:>1} Task created at: {}\r\n\
+                {:>1} Times completed: {}\r\n\
+                {:>1} Task Dificulty: {}\r\n",
+                "", task.name, "", task.details, 
+                "", task.created_at, "", task.completed,
+                "", task.dificulty
             ))?;
 
             self.handle_task(&task.name)?;
