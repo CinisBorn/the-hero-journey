@@ -4,7 +4,7 @@ use std::io::{Write, stdout};
 use crossterm::terminal;
 
 use crate::helpers::traits::TextUtilities;
-use crate::interface::styles::Title;
+use crate::interface::styles::{Text, Title};
 use crate::interface::navigation::select;
 use crate::helpers::{self, print_content};
 use crate::database::Database;
@@ -147,11 +147,13 @@ impl Service {
     }
 
     fn show_number_of_tasks(&self, hero_name: &str) -> Result<(), std::io::Error> {
+        use crossterm::style::Color::Magenta;
+        
         let number_of_tasks = self.conn.hero_tasks_number(hero_name);
         let message = format!("  |- Total tasks: {} -|", number_of_tasks);
-        
-        print_content(&message.with_crlf())?;
 
+        Text::new(&message.with_crlf(), Magenta).colorize_text()?;
+        
         Ok(())
     }
 
