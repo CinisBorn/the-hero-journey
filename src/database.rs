@@ -1,10 +1,9 @@
-use std::process;
-
 use rusqlite::{Connection, ErrorCode};
 
 use crate::hero::Hero;
 use crate::error::{OperationError, DatabaseError};
 use crate::tasks::Task;
+use crate::helpers::application;
 
 pub struct Database {
     conn: Connection,
@@ -18,11 +17,15 @@ impl Default for Database {
 
 impl Database {
     fn new() -> Self {
-        let conn = Connection::open("./database/db.sqlite")
-            .unwrap_or_else(|err| Self::handle_error(err));
+        let conn = Connection::open("./database/db.sqlite").unwrap_or_else(|err| {
+            eprintln!("Failed to open the database: {err}");
+            application::finish_process_with_error(err)
+        });
 
-        Self::initialize(&conn)
-            .unwrap_or_else(|err| Self::handle_error(err));
+        Self::initialize(&conn).unwrap_or_else(|err| {
+            eprintln!("Failed to initialize the database: {}", err.to_string());
+            application::finish_process_with_error(err)
+        });
 
         Self { conn }
     }
@@ -52,16 +55,6 @@ impl Database {
         )?;
 
         Ok(())
-    }
-
-    fn handle_error(err: rusqlite::Error) -> ! {
-        eprintln!(
-            "Database initialization failed: {err}\n\
-            Report the issue at: \
-            https://github.com/CinisBorn/hero-journey"
-        );
-
-        process::exit(1);
     }
 }
 
