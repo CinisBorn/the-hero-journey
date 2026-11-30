@@ -192,7 +192,7 @@ impl Database {
             "SELECT COUNT(*) FROM tasks WHERE hero = ?1", 
             [hero_name], 
             |row| row.get(0)
-        ).unwrap();
+        ).unwrap_or_else(|err| finish_process_with_error(err));
 
         res
     }
@@ -201,7 +201,7 @@ impl Database {
         self.conn.execute(
             "DELETE FROM tasks WHERE name = ?1", 
             [task_name]
-        ).unwrap();
+        ).unwrap_or_else(|err| finish_process_with_error(err));
     }
 
     pub fn task_completed(&self, task_name: &str) {
@@ -209,6 +209,6 @@ impl Database {
             "UPDATE tasks SET completed = completed + 1
             WHERE name = ?1", 
             [task_name]
-        ).unwrap();
+        ).unwrap_or_else(|err| finish_process_with_error(err));
     }
 }
